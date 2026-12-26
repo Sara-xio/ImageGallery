@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">ImageGallery</string>
+    <string name="preview_image_description">Image preview</string>
+</resources>
