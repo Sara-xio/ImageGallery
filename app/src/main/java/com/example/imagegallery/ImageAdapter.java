@@ -1,8 +1,10 @@
-
 package com.example.imagegallery;
 
 import android.content.Context;
+import android.content.res.Resources;
 import android.graphics.Bitmap;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.LruCache;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -10,11 +12,25 @@ import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.ImageView;
 
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
 public class ImageAdapter extends BaseAdapter {
+
+    private static final int THUMBNAIL_TARGET_SIZE = 300;
+    private static final ExecutorService DECODE_EXECUTOR = Executors.newFixedThreadPool(
+            Math.max(2, Math.min(4, Runtime.getRuntime().availableProcessors())),
+            runnable -> {
+                Thread thread = new Thread(runnable, "gallery-thumb-decoder");
+                thread.setDaemon(true);
+                return thread;
+            }
+    );
 
     private final Context context;
     private final int[] imageList;
     private final LruCache<Integer, Bitmap> bitmapCache;
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
 
     // Constructor
     public ImageAdapter(Context context, int[] imageList) {
@@ -52,6 +68,7 @@ public class ImageAdapter extends BaseAdapter {
     // ViewHolder class
     static class ViewHolder {
         ImageView imageView;
+        int boundResId;
     }
 
     // Displays each image
@@ -63,37 +80,43 @@ public class ImageAdapter extends BaseAdapter {
         final ViewHolder holder;
 
         if (convertView == null) {
-
             itemView = LayoutInflater.from(context)
                     .inflate(R.layout.item_image, parent, false);
 
             holder = new ViewHolder();
-
-            holder.imageView = itemView.findViewById(
-                    R.id.galleryImage);
-
+            holder.imageView = itemView.findViewById(R.id.galleryImage);
             itemView.setTag(holder);
-
         } else {
             itemView = convertView;
             holder = (ViewHolder) itemView.getTag();
         }
 
-        int imageResId = imageList[position];
+        final int imageResId = imageList[position];
+        holder.boundResId = imageResId;
+
         Bitmap cached = bitmapCache.get(imageResId);
-        if (cached == null) {
-            // Load a resized bitmap
-            cached = ImageUtils.decodeSampledBitmap(
-                    context.getResources(),
-                    imageResId,
-                    300,
-                    300
-            );
-            if (cached != null) {
-                bitmapCache.put(imageResId, cached);
-            }
+        if (cached != null) {
+            holder.imageView.setImageBitmap(cached);
+        } else {
+            holder.imageView.setImageDrawable(null);
+            final Resources resources = context.getResources();
+            DECODE_EXECUTOR.execute(() -> {
+                Bitmap decoded = ImageUtils.decodeSampledBitmap(
+                        resources,
+                        imageResId,
+                        THUMBNAIL_TARGET_SIZE,
+                        THUMBNAIL_TARGET_SIZE
+                );
+                if (decoded != null) {
+                    bitmapCache.put(imageResId, decoded);
+                    mainHandler.post(() -> {
+                        if (holder.boundResId == imageResId) {
+                            holder.imageView.setImageBitmap(decoded);
+                        }
+                    });
+                }
+            });
         }
-        holder.imageView.setImageBitmap(cached);
 
         return itemView;
     }

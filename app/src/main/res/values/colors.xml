@@ -2,4 +2,9 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="gallery_background">#F7F8FC</color>
+    <color name="gallery_title">#20243A</color>
+    <color name="gallery_subtitle">#747986</color>
+    <color name="gallery_card_surface">#FFFFFF</color>
+    <color name="gallery_image_placeholder">#EAECEF</color>
 </resources>

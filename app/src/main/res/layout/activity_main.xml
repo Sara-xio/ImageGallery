@@ -1,45 +1,69 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mainRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="#F5F6FA"
-    android:padding="12dp">
+    android:background="@color/gallery_background"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:orientation="vertical">
 
-    <!-- Gallery Title -->
-    <TextView
+    <!-- Header Section -->
+    <LinearLayout
+        android:id="@+id/headerContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="My Image Gallery"
-        android:textSize="26sp"
-        android:textStyle="bold"
-        android:textColor="#20243A"
-        android:padding="12dp" />
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="12dp">
 
-    <!-- Gallery Subtitle -->
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Explore beautiful moments"
-        android:textSize="14sp"
-        android:textColor="#777777"
-        android:paddingStart="12dp"
-        android:paddingBottom="12dp" />
+        <TextView
+            android:id="@+id/galleryTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:includeFontPadding="false"
+            android:letterSpacing="-0.02"
+            android:text="@string/gallery_title"
+            android:textColor="@color/gallery_title"
+            android:textSize="28sp"
+            android:textStyle="bold" />
 
-    <!-- Image Grid -->
+        <TextView
+            android:id="@+id/gallerySubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:fontFamily="sans-serif"
+            android:includeFontPadding="false"
+            android:text="@string/gallery_subtitle"
+            android:textColor="@color/gallery_subtitle"
+            android:textSize="14sp" />
+
+    </LinearLayout>
+
+    <!-- Two-Column Image Grid -->
     <GridView
         android:id="@+id/imageGridView"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:numColumns="2"
-        android:horizontalSpacing="10dp"
-        android:verticalSpacing="10dp"
-        android:columnWidth="150dp"
-        android:stretchMode="columnWidth"
-        android:gravity="center"
+        android:clipChildren="false"
         android:clipToPadding="false"
-        android:padding="4dp"
-        android:scrollbars="vertical" />
+        android:gravity="center"
+        android:horizontalSpacing="6dp"
+        android:listSelector="@android:color/transparent"
+        android:numColumns="2"
+        android:overScrollMode="ifContentScrolls"
+        android:paddingStart="13dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="13dp"
+        android:paddingBottom="16dp"
+        android:scrollbarStyle="outsideOverlay"
+        android:scrollbars="vertical"
+        android:stretchMode="columnWidth"
+        android:verticalSpacing="6dp" />
 
 </LinearLayout>

@@ -1,4 +1,7 @@
 <resources>
     <string name="app_name">ImageGallery</string>
+    <string name="gallery_title">My Image Gallery</string>
+    <string name="gallery_subtitle">Explore beautiful moments</string>
+    <string name="gallery_image_description">Gallery image</string>
     <string name="preview_image_description">Image preview</string>
 </resources>
