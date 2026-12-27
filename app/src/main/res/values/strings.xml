@@ -2,6 +2,21 @@
     <string name="app_name">ImageGallery</string>
     <string name="gallery_title">My Image Gallery</string>
     <string name="gallery_subtitle">Explore beautiful moments</string>
+    <string name="add_photos_button">+ Add Photos</string>
     <string name="gallery_image_description">Gallery image</string>
     <string name="preview_image_description">Image preview</string>
+    <string name="back_to_gallery">Back to Gallery</string>
+    <string name="delete_photo">Delete</string>
+    <string name="delete_dialog_title">Delete photo?</string>
+    <string name="delete_dialog_message">Remove this added photo from your gallery? Your original photo on your device will not be deleted.</string>
+    <string name="delete_confirm">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="photo_deleted">Photo removed from gallery</string>
+    <plurals name="photos_added">
+        <item quantity="one">%d photo added to gallery</item>
+        <item quantity="other">%d photos added to gallery</item>
+    </plurals>
+    <string name="photos_skipped_duplicates">Already in gallery (skipped duplicate)</string>
+    <string name="photos_import_failed">Could not load selected photo</string>
+    <string name="photo_preview_error">Unable to display this image</string>
 </resources>

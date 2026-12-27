@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/mainRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/gallery_background"
-    android:clipChildren="false"
-    android:clipToPadding="false"
     android:orientation="vertical">
 
     <!-- Header Section -->
@@ -13,23 +12,58 @@
         android:id="@+id/headerContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="@color/gallery_background"
         android:orientation="vertical"
         android:paddingStart="16dp"
         android:paddingTop="16dp"
         android:paddingEnd="16dp"
-        android:paddingBottom="12dp">
+        android:paddingBottom="14dp">
 
-        <TextView
-            android:id="@+id/galleryTitle"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:fontFamily="sans-serif-medium"
-            android:includeFontPadding="false"
-            android:letterSpacing="-0.02"
-            android:text="@string/gallery_title"
-            android:textColor="@color/gallery_title"
-            android:textSize="28sp"
-            android:textStyle="bold" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/galleryTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="12dp"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
+                android:includeFontPadding="false"
+                android:letterSpacing="-0.02"
+                android:maxLines="2"
+                android:text="@string/gallery_title"
+                android:textColor="@color/gallery_title"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/addPhotosButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:letterSpacing="0"
+                android:maxLines="1"
+                android:minWidth="0dp"
+                android:minHeight="40dp"
+                android:paddingStart="16dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="8dp"
+                android:text="@string/add_photos_button"
+                android:textAllCaps="false"
+                android:textColor="@color/gallery_accent_text"
+                android:textSize="13sp"
+                app:backgroundTint="@color/gallery_accent"
+                app:cornerRadius="20dp"
+                app:elevation="2dp" />
+
+        </LinearLayout>
 
         <TextView
             android:id="@+id/gallerySubtitle"
@@ -50,20 +84,20 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:clipChildren="false"
+        android:clipChildren="true"
         android:clipToPadding="false"
         android:gravity="center"
-        android:horizontalSpacing="6dp"
+        android:horizontalSpacing="4dp"
         android:listSelector="@android:color/transparent"
         android:numColumns="2"
         android:overScrollMode="ifContentScrolls"
-        android:paddingStart="13dp"
-        android:paddingTop="4dp"
-        android:paddingEnd="13dp"
+        android:paddingStart="12dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="12dp"
         android:paddingBottom="16dp"
         android:scrollbarStyle="outsideOverlay"
         android:scrollbars="vertical"
         android:stretchMode="columnWidth"
-        android:verticalSpacing="6dp" />
+        android:verticalSpacing="4dp" />
 
 </LinearLayout>

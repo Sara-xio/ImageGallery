@@ -7,4 +7,8 @@
     <color name="gallery_subtitle">#747986</color>
     <color name="gallery_card_surface">#FFFFFF</color>
     <color name="gallery_image_placeholder">#EAECEF</color>
+    <color name="gallery_accent">#3B5BDB</color>
+    <color name="gallery_accent_text">#FFFFFF</color>
+    <color name="gallery_danger">#D93025</color>
+    <color name="gallery_preview_bar_pill">#991B1F30</color>
 </resources>
